@@ -72,6 +72,11 @@ public class DiceGame
                 else
                 {
                     cliente = actual.moverCliente();
+
+                    if (cliente == null)
+                    {
+                        break;
+                    }
                 }
 
                 // Última estación
