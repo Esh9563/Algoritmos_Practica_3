@@ -7,6 +7,7 @@ import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
@@ -18,6 +19,14 @@ public class VistaDiceGame extends Application
     private DiceGame juego;
 
     private VBox contenedorEstaciones;
+
+    private Label lblTurno;
+    private Label lblSistema;
+    private Label lblThroughput;
+    private Label lblTiempo;
+
+    private Button btnAccion;
+    private Button btnReiniciar;
 
     @Override
     public void start(Stage stage)
@@ -35,14 +44,15 @@ public class VistaDiceGame extends Application
         HBox encabezado = new HBox(titulo);
         encabezado.setAlignment(Pos.CENTER);
         encabezado.setPadding(new Insets(20));
-
         root.setTop(encabezado);
 
         contenedorEstaciones = new VBox(25);
         contenedorEstaciones.setAlignment(Pos.CENTER);
         contenedorEstaciones.setPadding(new Insets(20));
-
         root.setCenter(contenedorEstaciones);
+
+        VBox panelDerecho = crearPanelDerecho();
+        root.setRight(panelDerecho);
 
         iniciar();
 
@@ -143,5 +153,106 @@ public class VistaDiceGame extends Application
         );
 
         return contenedor;
+    }
+
+    private VBox crearPanelDerecho()
+    {
+        VBox panel = new VBox(12);
+
+        panel.setAlignment(Pos.TOP_CENTER);
+        panel.setPadding(new Insets(25));
+        panel.setPrefWidth(220);
+        panel.setStyle("-fx-background-color: white;" + "-fx-border-color: #cccccc;" + "-fx-border-width: 0 0 0 1;");
+
+        Label tituloTurno = new Label("Turnos");
+        tituloTurno.setStyle("-fx-font-size: 18px;" + "-fx-font-weight: bold;");
+        lblTurno = new Label("0");
+        lblTurno.setStyle("-fx-font-size: 28px;");
+        lblTurno.setText(String.valueOf(juego.getTurno()));
+
+        Label tituloSistema = new Label("Numeros en el sistema");
+        tituloSistema.setStyle("-fx-font-weight: bold;");
+        lblSistema = new Label("0");
+        lblSistema.setStyle("-fx-font-size: 20px;");
+        lblSistema.setText(String.valueOf(juego.getNumeroEnSistema()));
+
+        Label tituloThroughput = new Label("Throughput");
+        tituloThroughput.setStyle("-fx-font-weight: bold;");
+        lblThroughput = new Label("0");
+        lblThroughput.setStyle("-fx-font-size: 20px;");
+        lblThroughput.setText(String.valueOf(juego.getClientesTerminados()));
+
+        Label tituloTiempo = new Label("Tiempo en el sistema");
+        tituloTiempo.setStyle("-fx-font-weight: bold;");
+        lblTiempo = new Label("0.0");
+        lblTiempo.setStyle("-fx-font-size: 20px;");
+        lblTiempo.setText(String.format("%.1f", juego.getEstadisticas().promedioTiempoEnSistema()));
+
+        Button btnActividad = new Button("Actividad");
+        btnActividad.setPrefWidth(150);
+
+        Button btnThroughput = new Button("Throughput");
+        btnThroughput.setPrefWidth(150);
+
+        Button btnSistema = new Button("Numeros en el sistema");
+        btnSistema.setPrefWidth(150);
+
+        Button btnTiempo = new Button("Tiempo en el sistema");
+        btnTiempo.setPrefWidth(150);
+
+        btnAccion = new Button("Tirar");
+        btnAccion.setPrefWidth(150);
+        btnAccion.setPrefHeight(45);
+        btnAccion.setStyle("-fx-font-size: 17px;" + "-fx-font-weight: bold;");
+        btnAccion.setOnAction(e -> {
+            if (btnAccion.getText().equals("Tirar"))
+            {
+
+                juego.tirarDados();
+
+                btnAccion.setText("Mover");
+            }
+            else
+            {
+
+                juego.mover();
+
+                btnAccion.setText("Tirar");
+            }
+
+            iniciar();
+        });
+
+        btnReiniciar = new Button("Reiniciar");
+        btnReiniciar.setPrefWidth(150);
+        btnReiniciar.setOnAction(e -> {
+            juego = new DiceGame();
+
+            btnAccion.setText("Tirar");
+
+            iniciar();
+        });
+
+        panel.getChildren().addAll(
+                tituloTurno,
+                lblTurno,
+                new Label("----------------"),
+                tituloSistema,
+                lblSistema,
+                tituloThroughput,
+                lblThroughput,
+                tituloTiempo,
+                lblTiempo,
+                new Label("----------------"),
+                btnActividad,
+                btnThroughput,
+                btnSistema,
+                btnTiempo,
+                new Label("----------------"),
+                btnAccion,
+                btnReiniciar
+        );
+
+        return panel;
     }
 }
