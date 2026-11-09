@@ -3,6 +3,7 @@ package com.example.practica_3.DiceGame;
 public class DiceGame
 {
     private Estacion[] estaciones;
+    private Estadisticas estadisticas;
     private int turno;
     private int clientesTerminados;
     private int siguienteId;
@@ -12,6 +13,7 @@ public class DiceGame
         turno = 0;
         clientesTerminados = 0;
         siguienteId = 1;
+        estadisticas = new Estadisticas();
 
         estaciones = new Estacion[10];
 
@@ -77,6 +79,7 @@ public class DiceGame
                     cliente.setTurnoSalida(turno + 1);
                     clientesTerminados++;
                     terminadosEnTurno++;
+                    estadisticas.agregarTiempoEnSistema(cliente.getTiempoEnSistema());
                 }
                 else
                 {
@@ -90,6 +93,9 @@ public class DiceGame
         }
 
         turno++;
+
+        estadisticas.agregarThroughput(terminadosEnTurno);
+        estadisticas.agregarNumeroEnSistema(getNumeroEnSistema());
     }
 
     public int getNumeroEnSistema()
