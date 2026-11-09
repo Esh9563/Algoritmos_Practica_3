@@ -37,6 +37,53 @@ public class DiceGame
         }
     }
 
+    public void tirarDados()
+    {
+        for (Estacion estacion : estaciones)
+        {
+            estacion.tirarDado();
+        }
+    }
+
+    public void mover()
+    {
+        for (int i = 1; i >= estaciones.length - 1; i--)
+        {
+            Estacion actual = estaciones[i];
+
+            int capacidad = actual.getValorDado();
+
+            for (int j = 0; j < capacidad; j++)
+            {
+                Cliente cliente;
+
+                if (i == 0)
+                {
+                    // Entra un cliente nuevo
+                    cliente = new Cliente(siguienteId, turno);
+                    siguienteId++;
+                }
+                else
+                {
+                    cliente = actual.moverCliente();
+                }
+
+                // Última estación
+                if (i == estaciones.length - 1)
+                {
+                    cliente.setTurnoSalida(turno + 1);
+                    clientesTerminados++;
+                }
+                else
+                {
+                    estaciones[i + 1].recibirCliente(cliente);
+                }
+            }
+        }
+
+        turno++;
+    }
+
     public int getNumeroEnSistema()
     {
         int total = 0;
