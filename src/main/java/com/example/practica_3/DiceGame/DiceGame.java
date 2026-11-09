@@ -47,11 +47,14 @@ public class DiceGame
 
     public void mover()
     {
+        int terminadosEnTurno = 0;
+
         for (int i = 1; i >= estaciones.length - 1; i--)
         {
             Estacion actual = estaciones[i];
 
             int capacidad = actual.getValorDado();
+            int movidos = 0;
 
             for (int j = 0; j < capacidad; j++)
             {
@@ -73,12 +76,17 @@ public class DiceGame
                 {
                     cliente.setTurnoSalida(turno + 1);
                     clientesTerminados++;
+                    terminadosEnTurno++;
                 }
                 else
                 {
                     estaciones[i + 1].recibirCliente(cliente);
                 }
+
+                movidos++;
             }
+
+            actual.registrarMovidos(movidos);
         }
 
         turno++;
