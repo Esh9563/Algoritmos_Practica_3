@@ -32,4 +32,14 @@ public class Cliente
     {
         this.turnoSalida = turnoSalida;
     }
+
+    public int getTiempoEnSistema()
+    {
+        if (turnoSalida == -1)
+        {
+            return -1;
+        }
+
+        return turnoSalida - turnoEntrada;
+    }
 }
