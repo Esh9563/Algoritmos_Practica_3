@@ -5,12 +5,14 @@ public class Cola <T>
     private T[] cola;
     private int fin;
     private int inicio;
+    private int cantidad;
 
     public Cola()
     {
         cola = (T[]) new Object[10];
         fin = -1;
         inicio = -1;
+        cantidad = 0;
     }
 
     public Cola(int longitud)
@@ -18,6 +20,7 @@ public class Cola <T>
         cola = (T[]) new Object[longitud];
         fin = -1;
         inicio = -1;
+        cantidad = 0;
     }
 
     public void insertarDato(T dato)
@@ -30,6 +33,7 @@ public class Cola <T>
         {
             fin++;
             cola[fin] = dato;
+            cantidad++;
 
             if (inicio == -1)
             {
@@ -54,6 +58,7 @@ public class Cola <T>
             {
                 inicio++;
             }
+            cantidad--;
             return dato;
         }
         else
@@ -71,5 +76,10 @@ public class Cola <T>
     public boolean llena()
     {
         return fin == cola.length - 1;
+    }
+
+    public int cantidadDatos()
+    {
+        return cantidad;
     }
 }
