@@ -191,6 +191,7 @@ public class VistaDiceGame extends Application
 
         Button btnActividad = new Button("Actividad");
         btnActividad.setPrefWidth(150);
+        btnActividad.setOnAction(e -> VentanaGraficas.mostrarActividad(juego));
 
         Button btnThroughput = new Button("Throughput");
         btnThroughput.setPrefWidth(150);
