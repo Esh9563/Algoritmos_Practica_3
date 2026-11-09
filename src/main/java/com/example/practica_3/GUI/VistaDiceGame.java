@@ -89,6 +89,11 @@ public class VistaDiceGame extends Application
         }
 
         contenedorEstaciones.getChildren().addAll(fila1, fila2);
+
+        lblTurno.setText(String.valueOf(juego.getTurno()));
+        lblSistema.setText(String.valueOf(juego.getNumeroEnSistema()));
+        lblThroughput.setText(String.valueOf(juego.getClientesTerminados()));
+        lblTiempo.setText(String.format("%.1f", juego.getEstadisticas().promedioTiempoEnSistema()));
     }
 
     private VBox crearEstacion(Estacion estacion)
@@ -168,25 +173,21 @@ public class VistaDiceGame extends Application
         tituloTurno.setStyle("-fx-font-size: 18px;" + "-fx-font-weight: bold;");
         lblTurno = new Label("0");
         lblTurno.setStyle("-fx-font-size: 28px;");
-        lblTurno.setText(String.valueOf(juego.getTurno()));
 
         Label tituloSistema = new Label("Numeros en el sistema");
         tituloSistema.setStyle("-fx-font-weight: bold;");
         lblSistema = new Label("0");
         lblSistema.setStyle("-fx-font-size: 20px;");
-        lblSistema.setText(String.valueOf(juego.getNumeroEnSistema()));
 
         Label tituloThroughput = new Label("Throughput");
         tituloThroughput.setStyle("-fx-font-weight: bold;");
         lblThroughput = new Label("0");
         lblThroughput.setStyle("-fx-font-size: 20px;");
-        lblThroughput.setText(String.valueOf(juego.getClientesTerminados()));
 
         Label tituloTiempo = new Label("Tiempo en el sistema");
         tituloTiempo.setStyle("-fx-font-weight: bold;");
         lblTiempo = new Label("0.0");
         lblTiempo.setStyle("-fx-font-size: 20px;");
-        lblTiempo.setText(String.format("%.1f", juego.getEstadisticas().promedioTiempoEnSistema()));
 
         Button btnActividad = new Button("Actividad");
         btnActividad.setPrefWidth(150);
