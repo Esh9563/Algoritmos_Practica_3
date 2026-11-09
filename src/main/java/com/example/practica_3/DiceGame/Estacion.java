@@ -7,7 +7,8 @@ public class Estacion
     private int numero; //numero de estacion (1 al 10)
     private Cola<Cliente> cola;
     private Dado dado;
-    private int cantidadMovida;
+    private int cantidadMovida; // clientes que movió en el último turno
+    private int totalMovido; // clientes que ha movido en todo el juego
 
     public Estacion(int numero, int capacidadCola)
     {
@@ -42,9 +43,15 @@ public class Estacion
         return cantidadMovida;
     }
 
+    public int getTotalMovido()
+    {
+        return totalMovido;
+    }
+
     public void registrarMovidos(int movidos)
     {
         this.cantidadMovida = movidos;
+        this.totalMovido += movidos;
     }
 
     public void tirarDado()
