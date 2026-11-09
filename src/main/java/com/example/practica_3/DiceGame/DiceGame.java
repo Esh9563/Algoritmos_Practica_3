@@ -22,6 +22,21 @@ public class DiceGame
 
     }
 
+    private void crearClientesIniciales() {
+
+        for (int i = 1; i < estaciones.length; i++) {
+
+            for (int j = 0; j < 4; j++) {
+
+                Cliente cliente = new Cliente(siguienteId, 0);
+
+                estaciones[i].recibirCliente(cliente);
+
+                siguienteId++;
+            }
+        }
+    }
+
     public int getNumeroEnSistema()
     {
         int total = 0;
