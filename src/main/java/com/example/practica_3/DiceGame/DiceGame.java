@@ -124,4 +124,9 @@ public class DiceGame
     {
         return clientesTerminados;
     }
+
+    public Estadisticas getEstadisticas()
+    {
+        return estadisticas;
+    }
 }
