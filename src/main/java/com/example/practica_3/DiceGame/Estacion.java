@@ -9,6 +9,14 @@ public class Estacion
     private Dado dado;
     private int cantidadMovida;
 
+    public Estacion(int numero, int capacidadCola)
+    {
+        this.numero = numero;
+        this.cola = new Cola<>(capacidadCola);
+        this.dado = new Dado();
+        this.cantidadMovida = 0;
+    }
+
     public int getNumero()
     {
         return numero;
@@ -33,5 +41,31 @@ public class Estacion
     {
         return cantidadMovida;
     }
+
+    public void registrarMovidos(int movidos)
+    {
+        this.cantidadMovida = movidos;
+    }
+
+    public void tirarDado()
+    {
+        dado.tirar();
+    }
+
+    public Cliente moverCliente()
+    {
+        if (cola.vacia())
+        {
+            return null;
+        }
+
+        return cola.eliminarDato();
+    }
+
+    public void recibirCliente(Cliente cliente)
+    {
+        cola.insertarDato(cliente);
+    }
+
 
 }
