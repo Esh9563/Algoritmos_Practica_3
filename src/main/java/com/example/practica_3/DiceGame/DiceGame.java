@@ -22,6 +22,7 @@ public class DiceGame
             estaciones[i] = new Estacion(i + 1, 100);
         }
 
+        crearClientesIniciales();
     }
 
     private void crearClientesIniciales() {
@@ -51,7 +52,7 @@ public class DiceGame
     {
         int terminadosEnTurno = 0;
 
-        for (int i = 1; i >= estaciones.length - 1; i--)
+        for (int i = estaciones.length - 1; i >= 0; i--)
         {
             Estacion actual = estaciones[i];
 
