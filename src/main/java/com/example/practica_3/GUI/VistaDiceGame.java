@@ -195,12 +195,19 @@ public class VistaDiceGame extends Application
 
         Button btnThroughput = new Button("Throughput");
         btnThroughput.setPrefWidth(150);
+        btnThroughput.setOnAction(e -> VentanaGraficas.mostrarGrafica("Throughput", "Turno",
+                "Clientes terminados en el turno", juego.getEstadisticas().getThroughput()));
 
         Button btnSistema = new Button("Numeros en el sistema");
         btnSistema.setPrefWidth(150);
+        btnSistema.setOnAction(e -> VentanaGraficas.mostrarGrafica("Numeros en el sistema",
+                "Turno", "Clientes en el sistema", juego.getEstadisticas().getNumeroEnSistema()) );
 
         Button btnTiempo = new Button("Tiempo en el sistema");
         btnTiempo.setPrefWidth(150);
+        btnTiempo.setOnAction(e -> VentanaGraficas.mostrarGrafica("Tiempo en el sistema",
+                "Cliente terminado (en orden de salida)", "Turnos en el sistema",
+                juego.getEstadisticas().getTiempoEnSistema()));
 
         btnAccion = new Button("Tirar");
         btnAccion.setPrefWidth(150);
