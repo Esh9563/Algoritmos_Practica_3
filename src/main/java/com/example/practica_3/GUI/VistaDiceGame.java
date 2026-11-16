@@ -8,11 +8,15 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.ChoiceDialog;
 import javafx.scene.control.Label;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.stage.Stage;
+
+import java.util.ArrayList;
+import java.util.Optional;
 
 public class VistaDiceGame extends Application
 {
@@ -135,8 +139,30 @@ public class VistaDiceGame extends Application
         Label figura = new Label("👤");
         figura.setStyle("-fx-font-size: 35px;");
 
-        Label dado = new Label("🎲 " + estacion.getValorDado());
-        dado.setStyle("-fx-font-size: 18px;" + "-fx-font-weight: bold;" + "-fx-text-fill: #c62828;");
+        HBox dadosVisuales = new HBox(6);
+        dadosVisuales.setAlignment(Pos.CENTER);
+        int numeroEstacion = estacion.getNumero() - 1;
+
+        if (!estacion.tieneDado())
+        {
+            Label sinDado = new Label("Sin dado");
+
+            sinDado.setStyle("-fx-font-size: 15px;" + "-fx-font-weight: bold;" + "-fx-text-fill: #9e9e9e;");
+
+            dadosVisuales.getChildren().add(sinDado);
+
+            contenedor.setStyle("-fx-background-color: #eeeeee;" + "-fx-border-color: #cccccc;" + "-fx-border-radius: 8;" +
+                            "-fx-background-radius: 8;");
+        }
+
+        for (int i = 0; i < estacion.getCantidadDados(); i++)
+        {
+            Button dado = new Button("🎲 " + estacion.getValorDado(i));
+            dado.setStyle("-fx-font-size: 16px;" + "-fx-font-weight: bold;" + "-fx-text-fill: #c62828;" + "-fx-cursor: hand;");
+            int indiceDado = i;
+            dado.setOnAction(e -> preguntarDestino(numeroEstacion, indiceDado));
+            dadosVisuales.getChildren().add(dado);
+        }
 
 
         Label esperando = new Label("En espera: " + estacion.getCantidadClientes());
@@ -152,7 +178,7 @@ public class VistaDiceGame extends Application
                 numero,
                 colaVisual,
                 figura,
-                dado,
+                dadosVisuales,
                 esperando,
                 movidos
         );
@@ -263,5 +289,35 @@ public class VistaDiceGame extends Application
         );
 
         return panel;
+    }
+
+    private void preguntarDestino(int origen, int indiceDado)
+    {
+        ArrayList<String> opciones = new ArrayList<>();
+
+        for (int i = 0; i < 10;  i++)
+        {
+            if (i != origen)
+            {
+                opciones.add("Estación " + (i + 1));
+            }
+        }
+
+        ChoiceDialog<String> dialogo = new ChoiceDialog<>(opciones.get(0), opciones);
+
+        dialogo.setTitle("Mover dado");
+        dialogo.setHeaderText("Dado de la estación " + (origen + 1));
+        dialogo.setContentText("¿A qué estación lo quieres mover?");
+
+        Optional<String> eleccion = dialogo.showAndWait();
+
+        if (eleccion.isPresent())
+        {
+            int destino = Integer.parseInt(eleccion.get().replace("Estación ", "")) - 1;
+
+            juego.moverDado(origen, indiceDado, destino);
+
+            iniciar();
+        }
     }
 }
