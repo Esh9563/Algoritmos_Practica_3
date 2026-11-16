@@ -5,12 +5,14 @@ public class DiceGame
     private Estacion[] estaciones;
     private Estadisticas estadisticas;
     private int turno;
+    private int turnosMaximos;
     private int clientesTerminados;
     private int siguienteId;
 
     public DiceGame()
     {
         turno = 0;
+        turnosMaximos = 20;
         clientesTerminados = 0;
         siguienteId = 1;
         estadisticas = new Estadisticas();
@@ -140,5 +142,10 @@ public class DiceGame
     public Estadisticas getEstadisticas()
     {
         return estadisticas;
+    }
+
+    public boolean juegoTerminado()
+    {
+        return turno >= turnosMaximos;
     }
 }

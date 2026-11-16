@@ -98,6 +98,8 @@ public class VistaDiceGame extends Application
         lblSistema.setText(String.valueOf(juego.getNumeroEnSistema()));
         lblThroughput.setText(String.valueOf(juego.getClientesTerminados()));
         lblTiempo.setText(String.format("%.1f", juego.getEstadisticas().promedioTiempoEnSistema()));
+
+        finalizar();
     }
 
     private VBox crearEstacion(Estacion estacion)
@@ -318,6 +320,24 @@ public class VistaDiceGame extends Application
             juego.moverDado(origen, indiceDado, destino);
 
             iniciar();
+        }
+    }
+
+    private void finalizar()
+    {
+        btnAccion.setVisible(!juego.juegoTerminado());
+        btnAccion.setManaged(!juego.juegoTerminado());
+
+        if (juego.juegoTerminado())
+        {
+            btnReiniciar.setPrefWidth(190);
+            btnReiniciar.setPrefHeight(75);
+            btnReiniciar.setStyle("-fx-font-size: 26px;" + "-fx-font-weight: bold;" + "-fx-base: #c62828;" + "-fx-text-fill: white;");
+        }
+        else
+        {
+            btnReiniciar.setPrefWidth(150);
+            btnReiniciar.setStyle("");
         }
     }
 }
