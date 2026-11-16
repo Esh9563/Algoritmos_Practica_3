@@ -116,6 +116,12 @@ public class DiceGame
         return total;
     }
 
+    public void moverDado(int origen, int indiceDado, int destino)
+    {
+        Dado dado = estaciones[origen].quitarDado(indiceDado);
+        estaciones[destino].agregarDado(dado);
+    }
+
     public Estacion[] getEstaciones()
     {
         return estaciones;
